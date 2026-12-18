@@ -6,7 +6,7 @@
 			</a>
 		@else
 			<div @class($classes) @attributes($innerAttrs)>
-				<img src="{{ $src }}" @attributes($attributes)>
+				<img @attributes($attributes)>
 			</div>
 		@endif
 		<figcaption @class($captionClasses)>{!! $caption !!}</figcaption>

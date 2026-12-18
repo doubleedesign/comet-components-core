@@ -1,16 +1,15 @@
 @use '../mixins' as *;
-@use '../../../vendor/feimosi/baguettebox.js/src/baguetteBox.scss';
 
 .gallery {
 	display: grid;
 	grid-gap: var(--spacing-md);
 	margin: 0;
 	@include section-padding();
+	container-name: layout-section;
 	container-type: inline-size; // ensure nested galleries use this element, not the nearest ancestor with data-size
 
 	&__images {
 		margin: 0;
-		@include grid-layout(true);
 
 		&__image {
 			margin: 0;
@@ -64,19 +63,5 @@
 		display: block;
 		text-align: center;
 		grid-column: 1 / -1;
-	}
-}
-
-#baguetteBox-overlay {
-	background-color: rgba(0, 0, 0, 0.9) !important; //override inline style
-}
-
-#baguetteBox-slider {
-	figure {
-
-		figcaption {
-			padding: var(--spacing-md);
-			font-family: var(--font-family-body) !important;
-		}
 	}
 }

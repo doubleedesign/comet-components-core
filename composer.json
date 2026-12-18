@@ -43,12 +43,6 @@
 			"README.md"
 		]
 	},
-	"repositories": [
-		{
-			"type": "vcs",
-			"url": "https://github.com/doubleedesign/baguetteBox.js"
-		}
-	],
 	"require": {
 		"php": ">=8.4",
 		"illuminate/view": "^10.49.0",
@@ -57,7 +51,6 @@
 		"illuminate/container": "^10.49.0",
 		"illuminate/support": "^10.49.0",
 		"ezyang/htmlpurifier": "^4.19.0",
-		"feimosi/baguettebox.js": "^1.12.1",
 		"ext-intl": "*",
 		"openpsa/ranger": "^0.5.9",
 		"tomloprod/colority": "^1.7.0"
