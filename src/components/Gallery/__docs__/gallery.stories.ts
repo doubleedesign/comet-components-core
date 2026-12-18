@@ -6,11 +6,6 @@ const meta = {
 	title: 'Media/Gallery',
 	tags: ['wordpress-block', 'javascript', 'autodocs'],
 	...(await createStoryBase('Gallery')),
-	args: {
-		caption: "",
-		maxPerRow: 3,
-		imageCrop: true,
-	},
 } satisfies Meta<GalleryProps>;
 
 export default meta;

@@ -29,7 +29,7 @@ export async function createStoryBase(ComponentName: string) {
 			// These are used for the custom "open in new tab" link
 			server: {
 				id: `${kebabCase(ComponentName)}.php`,
-				url: `/packages/core/src/components/${ComponentName}/__tests__`,
+				url: `/packages/core/src/components/${ComponentName}/__docs__`,
 				params: {
 					__debug: true
 				}
@@ -148,6 +148,15 @@ class StoryBase {
 			if(value?.default) {
 				acc[key] = value.default;
 			}
+			else if(value?.type === 'boolean' || value?.type === 'bool') {
+				acc[key] = false;
+			}
+			else if(value?.type === 'string') {
+				acc[key] = "";
+			}
+			else {
+				acc[key] = undefined;
+			}
 
 			return acc;
 		}, {});
@@ -189,7 +198,7 @@ class StoryBase {
 				},
 				control: {
 					type: self._getControlType(value),
-					disable: ['shortName', 'classes', 'style'].includes(key),
+					disable: ['classes', 'style'].includes(key),
 					...(self._getNumberOptions(value) || {})
 				},
 				options: self._getSelectOptions(key, value)
@@ -225,6 +234,10 @@ class StoryBase {
 
 		if(value.type === 'string' && value?.supported) {
 			return 'select';
+		}
+
+		if(value.type === 'string') {
+			return 'text';
 		}
 
 		if(value.type === 'int') {
@@ -280,7 +293,7 @@ class StoryBase {
 			baseUrl = `https://comet-components.test`;
 		}
 
-		return `${baseUrl}/packages/core/src/components/${this.ComponentName}/__tests__/${shortName}.php?${params.toString()}`;
+		return `${baseUrl}/packages/core/src/components/${this.ComponentName}/__docs__/${shortName}.php?${params.toString()}`;
 	}
 }
 
