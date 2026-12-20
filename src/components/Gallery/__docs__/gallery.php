@@ -11,10 +11,11 @@ $innerComponents = [];
 for ($i = 1; $i <= 8; $i++) {
     $innerComponents[] = new ContentImageBasic(
         [
-            'src'     => "https://cometcomponents.io/tests/assets/thumbnails/example-image-{$i}.jpg",
+            'src'      => "https://cometcomponents.io/tests/assets/thumbnails/example-image-{$i}.jpg",
             'href'     => "https://cometcomponents.io/tests/assets/example-image-{$i}.jpg",
-            'alt'     => "Image {$i}",
-            'caption' => "Caption for image {$i}"
+            'alt'      => "Image {$i}",
+            'caption'  => $i == 3 ? null : "Caption for image {$i}", // omit caption for image 3 to test combo of images with and without captions
+            // 'aspectRatio' => '3/4'
         ],
     );
 }

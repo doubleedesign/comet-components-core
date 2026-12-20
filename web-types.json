@@ -67,6 +67,19 @@
 							}
 						}
 					]
+				},
+				{
+					"name": "gallery-lightbox",
+					"description": "Gallery lightbox Vue component",
+					"attributes": [
+						{
+							"name": 'lightbox-config',
+							"value": {
+								"kind": "expression",
+								"required": true
+							}
+						}
+					]
 				}
 			]
 		}

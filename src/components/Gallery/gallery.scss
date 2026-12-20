@@ -15,13 +15,39 @@
 			margin: 0;
 			overflow: hidden;
 			width: 100%;
+			display: flex;
+			flex-direction: column;
+
+			&:is(a), > a {
+				display: block;
+				width: 100%;
+				flex-grow: 1;
+				overflow: hidden;
+
+				&:not([data-aspect-ratio]) {
+					aspect-ratio: 1/1;
+				}
+
+				img {
+					transition: all 0.3s ease;
+				}
+
+				&:hover, &:focus, &:active {
+					img {
+						transform: scale(1.1);
+						@media (prefers-reduced-motion: reduce) {
+							transform: none;
+						}
+					}
+				}
+			}
 
 			&__caption {
 				display: block;
+				width: 100%;
 				text-align: center;
 				font-size: var(--font-size-xs);
 				line-height: 1;
-				margin-block-start: var(--spacing-xxs);
 
 				&:has(strong) {
 					line-height: 1.2;

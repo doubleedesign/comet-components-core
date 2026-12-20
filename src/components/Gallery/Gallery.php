@@ -77,8 +77,8 @@ class Gallery extends LayoutComponent {
         $this->caption = (isset($attributes['caption']) && !empty(trim($attributes['caption']))) ? trim($attributes['caption']) : null;
         $this->lightbox = filter_var($attributes['lightbox'], FILTER_VALIDATE_BOOL) ?? $this->lightbox;
         $this->aspectRatio = isset($attributes['aspectRatio']) ? AspectRatio::fromString($attributes['aspectRatio']) : null;
-        $this->captionAsHeading = $attributes['captionAsHeading'] ?? $this->captionAsHeading;
-        $this->set_is_nested($attributes['isNested'] ?? false);
+        $this->captionAsHeading = filter_var($attributes['captionAsHeading'], FILTER_VALIDATE_BOOL) ?? $this->captionAsHeading;
+        $this->set_is_nested(filter_var($attributes['isNested'], FILTER_VALIDATE_BOOL) ?? false);
         $this->set_background_color($attributes);
         $this->set_linear_nav_icon_classes($attributes);
         $this->iconPrefix = $attributes['iconPrefix'] ?? Config::getInstance()->get('icon_prefix');
@@ -97,7 +97,6 @@ class Gallery extends LayoutComponent {
             'shortName'         => 'images',
             'data-group-layout' => 'grid',
             'data-max-per-row'  => $attributes['maxPerRow'] ?? $attributes,
-            'data-lightbox'     => $this->lightbox ? 'true' : null,
             'role'              => isset($this->caption) ? null : 'group'
         ];
 
@@ -126,11 +125,47 @@ class Gallery extends LayoutComponent {
 
     protected function get_html_attributes(): array {
         $attributes = parent::get_html_attributes();
+        $attributes['data-lightbox'] = $this->lightbox ? 'true' : null;
 
         if ($this->get_background_color() !== null) {
             $attributes['data-background'] = $this->get_background_color()->value;
         }
 
+        if ($this->lightbox) {
+            $attributes['data-vue-component'] = 'gallery-lightbox';
+        }
+
         return $attributes;
+    }
+
+	protected function get_inline_styles(): array {
+		// Don't show the gallery immediately if a Vue component is going to be rendered for the Lightbox.
+		// Note: These styles need to be "undone" at the appropriate time in the Vue file.
+		// This is done here instead of in the CSS file because that can take a split second to load,
+		// causing the gallery to flash on the screen before the Vue component is initialized and the styles are applied.
+		if($this->lightbox) {
+			return array_merge(parent::get_inline_styles(), [
+				'opacity' => $this->lightbox ? '0' : '1',
+			]);
+		}
+
+		return parent::get_inline_styles();
+	}
+
+	public function render(): void {
+        $blade = BladeService::getInstance();
+
+        echo $blade->make($this->bladeFile, [
+            'tag'            => $this->tagName->value,
+            'classes'        => $this->get_filtered_classes(),
+            'attributes'     => $this->get_html_attributes(),
+            'children'       => $this->innerComponents,
+            'lightboxConfig' => array(
+                'iconPrefix'     => $this->iconPrefix,
+                'closeIconClass' => $this->closeIconClass,
+                'prevIconClass'  => $this->prevIconClass,
+                'nextIconClass'  => $this->nextIconClass
+            )
+        ])->render();
     }
 }
