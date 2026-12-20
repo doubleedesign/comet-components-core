@@ -10,6 +10,7 @@
     --color-light: #F0F0F2;
     --color-dark: #4b4453;
     --color-white: #ffffff;
+    --color-black: #000000;
   }
 }
 @layer comet-components-common {
@@ -26,6 +27,7 @@
     --gradient-primary-light: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-primary-dark: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-primary-white: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-primary-black: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-secondary: contrast-color(var(--color-secondary));
     --gradient-secondary-primary: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-secondary-accent: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-accent) 50%, var(--color-accent) 100%);
@@ -36,6 +38,7 @@
     --gradient-secondary-light: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-secondary-dark: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-secondary-white: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-secondary-black: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-accent: contrast-color(var(--color-accent));
     --gradient-accent-primary: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-accent-secondary: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -46,6 +49,7 @@
     --gradient-accent-light: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-accent-dark: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-accent-white: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-accent-black: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-info: contrast-color(var(--color-info));
     --gradient-info-primary: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-info-secondary: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -56,6 +60,7 @@
     --gradient-info-light: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-info-dark: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-info-white: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-info-black: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-warning: contrast-color(var(--color-warning));
     --gradient-warning-primary: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-warning-secondary: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -66,6 +71,7 @@
     --gradient-warning-light: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-warning-dark: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-warning-white: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-warning-black: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-success: contrast-color(var(--color-success));
     --gradient-success-primary: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-success-secondary: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -76,6 +82,7 @@
     --gradient-success-light: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-success-dark: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-success-white: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-success-black: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-error: contrast-color(var(--color-error));
     --gradient-error-primary: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-error-secondary: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -86,6 +93,7 @@
     --gradient-error-light: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-error-dark: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-error-white: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-error-black: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-light: contrast-color(var(--color-light));
     --gradient-light-primary: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-light-secondary: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -96,6 +104,7 @@
     --gradient-light-error: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-error) 50%, var(--color-error) 100%);
     --gradient-light-dark: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-light-white: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-light-black: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-dark: contrast-color(var(--color-dark));
     --gradient-dark-primary: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-dark-secondary: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -106,6 +115,7 @@
     --gradient-dark-error: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-error) 50%, var(--color-error) 100%);
     --gradient-dark-light: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-dark-white: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-dark-black: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-white: contrast-color(var(--color-white));
     --gradient-white-primary: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-white-secondary: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -116,6 +126,18 @@
     --gradient-white-error: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-error) 50%, var(--color-error) 100%);
     --gradient-white-light: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-white-dark: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
+    --gradient-white-black: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-black) 50%, var(--color-black) 100%);
+    --readable-color-black: contrast-color(var(--color-black));
+    --gradient-black-primary: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
+    --gradient-black-secondary: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
+    --gradient-black-accent: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-accent) 50%, var(--color-accent) 100%);
+    --gradient-black-info: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-info) 50%, var(--color-info) 100%);
+    --gradient-black-warning: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-warning) 50%, var(--color-warning) 100%);
+    --gradient-black-success: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-success) 50%, var(--color-success) 100%);
+    --gradient-black-error: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-error) 50%, var(--color-error) 100%);
+    --gradient-black-light: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-light) 50%, var(--color-light) 100%);
+    --gradient-black-dark: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
+    --gradient-black-white: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-white) 50%, var(--color-white) 100%);
     --font-size-xs: 0.75rem;
     --font-size-sm: 0.875rem;
     --font-size-md: calc(1rem * pow(var(--typescale), 1));

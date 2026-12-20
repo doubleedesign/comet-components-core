@@ -445,6 +445,26 @@
       padding-block-start: 0;
     }
   }
+  body[data-global-background=black] {
+    background-color: var(--color-black);
+    --theme-color: contrast-color(var(--color-black));
+  }
+  [data-background=black] {
+    --background-color: var(--color-black);
+    --active-color: var(--color-secondary);
+  }
+  [data-background=black] > [data-background=black] {
+    padding: 0;
+  }
+  [data-background=black] + [data-background=black],
+  [data-background$=black] + [data-background^=black] {
+    padding-block-start: 0;
+  }
+  @container body style(--global-background: $colorName) {
+    main > *:not([data-background]) + [data-background=black], main > *:not([data-background]) + [data-background^=black] {
+      padding-block-start: 0;
+    }
+  }
   body > header:not([data-background]) + :not([data-background]),
   main > *:not([data-background]) + :not([data-background]),
   body > footer:not([data-background]) + :not([data-background]) {
@@ -480,6 +500,9 @@
   [data-color-theme=white] {
     --theme-color: var(--color-white);
   }
+  [data-color-theme=black] {
+    --theme-color: var(--color-black);
+  }
   [data-background=primary-secondary] {
     --background-color: var(--gradient-primary-secondary);
   }
@@ -506,6 +529,9 @@
   }
   [data-background=primary-white] {
     --background-color: var(--gradient-primary-white);
+  }
+  [data-background=primary-black] {
+    --background-color: var(--gradient-primary-black);
   }
   [data-background=secondary-primary] {
     --background-color: var(--gradient-secondary-primary);
@@ -534,6 +560,9 @@
   [data-background=secondary-white] {
     --background-color: var(--gradient-secondary-white);
   }
+  [data-background=secondary-black] {
+    --background-color: var(--gradient-secondary-black);
+  }
   [data-background=accent-primary] {
     --background-color: var(--gradient-accent-primary);
   }
@@ -560,6 +589,9 @@
   }
   [data-background=accent-white] {
     --background-color: var(--gradient-accent-white);
+  }
+  [data-background=accent-black] {
+    --background-color: var(--gradient-accent-black);
   }
   [data-background=info-primary] {
     --background-color: var(--gradient-info-primary);
@@ -588,6 +620,9 @@
   [data-background=info-white] {
     --background-color: var(--gradient-info-white);
   }
+  [data-background=info-black] {
+    --background-color: var(--gradient-info-black);
+  }
   [data-background=warning-primary] {
     --background-color: var(--gradient-warning-primary);
   }
@@ -614,6 +649,9 @@
   }
   [data-background=warning-white] {
     --background-color: var(--gradient-warning-white);
+  }
+  [data-background=warning-black] {
+    --background-color: var(--gradient-warning-black);
   }
   [data-background=success-primary] {
     --background-color: var(--gradient-success-primary);
@@ -642,6 +680,9 @@
   [data-background=success-white] {
     --background-color: var(--gradient-success-white);
   }
+  [data-background=success-black] {
+    --background-color: var(--gradient-success-black);
+  }
   [data-background=error-primary] {
     --background-color: var(--gradient-error-primary);
   }
@@ -668,6 +709,9 @@
   }
   [data-background=error-white] {
     --background-color: var(--gradient-error-white);
+  }
+  [data-background=error-black] {
+    --background-color: var(--gradient-error-black);
   }
   [data-background=light-primary] {
     --background-color: var(--gradient-light-primary);
@@ -696,6 +740,9 @@
   [data-background=light-white] {
     --background-color: var(--gradient-light-white);
   }
+  [data-background=light-black] {
+    --background-color: var(--gradient-light-black);
+  }
   [data-background=dark-primary] {
     --background-color: var(--gradient-dark-primary);
   }
@@ -722,6 +769,9 @@
   }
   [data-background=dark-white] {
     --background-color: var(--gradient-dark-white);
+  }
+  [data-background=dark-black] {
+    --background-color: var(--gradient-dark-black);
   }
   [data-background=white-primary] {
     --background-color: var(--gradient-white-primary);
@@ -750,6 +800,39 @@
   [data-background=white-dark] {
     --background-color: var(--gradient-white-dark);
   }
+  [data-background=white-black] {
+    --background-color: var(--gradient-white-black);
+  }
+  [data-background=black-primary] {
+    --background-color: var(--gradient-black-primary);
+  }
+  [data-background=black-secondary] {
+    --background-color: var(--gradient-black-secondary);
+  }
+  [data-background=black-accent] {
+    --background-color: var(--gradient-black-accent);
+  }
+  [data-background=black-info] {
+    --background-color: var(--gradient-black-info);
+  }
+  [data-background=black-warning] {
+    --background-color: var(--gradient-black-warning);
+  }
+  [data-background=black-success] {
+    --background-color: var(--gradient-black-success);
+  }
+  [data-background=black-error] {
+    --background-color: var(--gradient-black-error);
+  }
+  [data-background=black-light] {
+    --background-color: var(--gradient-black-light);
+  }
+  [data-background=black-dark] {
+    --background-color: var(--gradient-black-dark);
+  }
+  [data-background=black-white] {
+    --background-color: var(--gradient-black-white);
+  }
 }
 @layer comet-components-common {
   :root {
@@ -763,6 +846,7 @@
     --color-light: #F0F0F2;
     --color-dark: #4b4453;
     --color-white: #ffffff;
+    --color-black: #000000;
   }
 }
 @layer comet-components-common {
@@ -779,6 +863,7 @@
     --gradient-primary-light: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-primary-dark: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-primary-white: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-primary-black: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-secondary: contrast-color(var(--color-secondary));
     --gradient-secondary-primary: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-secondary-accent: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-accent) 50%, var(--color-accent) 100%);
@@ -789,6 +874,7 @@
     --gradient-secondary-light: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-secondary-dark: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-secondary-white: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-secondary-black: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-secondary) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-accent: contrast-color(var(--color-accent));
     --gradient-accent-primary: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-accent-secondary: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -799,6 +885,7 @@
     --gradient-accent-light: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-accent-dark: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-accent-white: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-accent-black: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-info: contrast-color(var(--color-info));
     --gradient-info-primary: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-info-secondary: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -809,6 +896,7 @@
     --gradient-info-light: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-info-dark: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-info-white: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-info-black: linear-gradient(180deg, var(--color-info) 0%, var(--color-info) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-warning: contrast-color(var(--color-warning));
     --gradient-warning-primary: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-warning-secondary: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -819,6 +907,7 @@
     --gradient-warning-light: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-warning-dark: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-warning-white: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-warning-black: linear-gradient(180deg, var(--color-warning) 0%, var(--color-warning) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-success: contrast-color(var(--color-success));
     --gradient-success-primary: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-success-secondary: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -829,6 +918,7 @@
     --gradient-success-light: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-success-dark: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-success-white: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-success-black: linear-gradient(180deg, var(--color-success) 0%, var(--color-success) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-error: contrast-color(var(--color-error));
     --gradient-error-primary: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-error-secondary: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -839,6 +929,7 @@
     --gradient-error-light: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-error-dark: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-error-white: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-error-black: linear-gradient(180deg, var(--color-error) 0%, var(--color-error) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-light: contrast-color(var(--color-light));
     --gradient-light-primary: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-light-secondary: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -849,6 +940,7 @@
     --gradient-light-error: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-error) 50%, var(--color-error) 100%);
     --gradient-light-dark: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
     --gradient-light-white: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-light-black: linear-gradient(180deg, var(--color-light) 0%, var(--color-light) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-dark: contrast-color(var(--color-dark));
     --gradient-dark-primary: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-dark-secondary: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -859,6 +951,7 @@
     --gradient-dark-error: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-error) 50%, var(--color-error) 100%);
     --gradient-dark-light: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-dark-white: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-white) 50%, var(--color-white) 100%);
+    --gradient-dark-black: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 50%, var(--color-black) 50%, var(--color-black) 100%);
     --readable-color-white: contrast-color(var(--color-white));
     --gradient-white-primary: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
     --gradient-white-secondary: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
@@ -869,6 +962,18 @@
     --gradient-white-error: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-error) 50%, var(--color-error) 100%);
     --gradient-white-light: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-light) 50%, var(--color-light) 100%);
     --gradient-white-dark: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
+    --gradient-white-black: linear-gradient(180deg, var(--color-white) 0%, var(--color-white) 50%, var(--color-black) 50%, var(--color-black) 100%);
+    --readable-color-black: contrast-color(var(--color-black));
+    --gradient-black-primary: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-primary) 50%, var(--color-primary) 100%);
+    --gradient-black-secondary: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-secondary) 50%, var(--color-secondary) 100%);
+    --gradient-black-accent: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-accent) 50%, var(--color-accent) 100%);
+    --gradient-black-info: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-info) 50%, var(--color-info) 100%);
+    --gradient-black-warning: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-warning) 50%, var(--color-warning) 100%);
+    --gradient-black-success: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-success) 50%, var(--color-success) 100%);
+    --gradient-black-error: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-error) 50%, var(--color-error) 100%);
+    --gradient-black-light: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-light) 50%, var(--color-light) 100%);
+    --gradient-black-dark: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-dark) 50%, var(--color-dark) 100%);
+    --gradient-black-white: linear-gradient(180deg, var(--color-black) 0%, var(--color-black) 50%, var(--color-white) 50%, var(--color-white) 100%);
     --font-size-xs: 0.75rem;
     --font-size-sm: 0.875rem;
     --font-size-md: calc(1rem * pow(var(--typescale), 1));
@@ -1512,6 +1617,12 @@
     border-left-width: var(--spacing-xxs);
     color: var(--color-white);
     background-color: hsl(from var(--color-white) h s l/0.05);
+  }
+  .callout[data-color-theme=black], .callout--black {
+    border: 1px solid var(--color-black);
+    border-left-width: var(--spacing-xxs);
+    color: var(--color-black);
+    background-color: hsl(from var(--color-black) h s l/0.05);
   }
   .callout i, .callout svg {
     font-size: var(--spacing-lg);
@@ -2230,6 +2341,12 @@
   [data-background=primary][class*=columns--]:has(> [data-background=white]) [class*=__column] {
     padding: var(--spacing-md);
   }
+  .columns[data-background=primary]:has(> [data-background=black]) .columns__column, .columns[data-background=primary]:has(> [data-background=black]) [class$=__columns__column], [data-background=primary][class$=__columns]:has(> [data-background=black]) .columns__column, [data-background=primary][class$=__columns]:has(> [data-background=black]) [class$=__columns__column], [data-background=primary][class*=columns--]:has(> [data-background=black]) .columns__column, [data-background=primary][class*=columns--]:has(> [data-background=black]) [class$=__columns__column],
+  .columns[data-background=primary]:has(> [data-background=black]) [class*=__column],
+  [data-background=primary][class$=__columns]:has(> [data-background=black]) [class*=__column],
+  [data-background=primary][class*=columns--]:has(> [data-background=black]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
   .columns[data-background=primary] + .columns[data-background=primary], [data-background=primary][class$=__columns] + .columns[data-background=primary], .columns[data-background=primary] + [data-background=primary][class$=__columns], [data-background=primary][class$=__columns] + [data-background=primary][class$=__columns], [data-background=primary][class*=columns--] + .columns[data-background=primary], [data-background=primary][class*=columns--] + [data-background=primary][class$=__columns], .columns[data-background=primary] + [data-background=primary][class*=columns--], [data-background=primary][class$=__columns] + [data-background=primary][class*=columns--], [data-background=primary][class*=columns--] + [data-background=primary][class*=columns--] {
     margin-block-start: calc(var(--spacing-md) * -2);
   }
@@ -2285,6 +2402,12 @@
   .columns[data-background=secondary]:has(> [data-background=white]) [class*=__column],
   [data-background=secondary][class$=__columns]:has(> [data-background=white]) [class*=__column],
   [data-background=secondary][class*=columns--]:has(> [data-background=white]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=secondary]:has(> [data-background=black]) .columns__column, .columns[data-background=secondary]:has(> [data-background=black]) [class$=__columns__column], [data-background=secondary][class$=__columns]:has(> [data-background=black]) .columns__column, [data-background=secondary][class$=__columns]:has(> [data-background=black]) [class$=__columns__column], [data-background=secondary][class*=columns--]:has(> [data-background=black]) .columns__column, [data-background=secondary][class*=columns--]:has(> [data-background=black]) [class$=__columns__column],
+  .columns[data-background=secondary]:has(> [data-background=black]) [class*=__column],
+  [data-background=secondary][class$=__columns]:has(> [data-background=black]) [class*=__column],
+  [data-background=secondary][class*=columns--]:has(> [data-background=black]) [class*=__column] {
     padding: var(--spacing-md);
   }
   .columns[data-background=secondary] + .columns[data-background=secondary], [data-background=secondary][class$=__columns] + .columns[data-background=secondary], .columns[data-background=secondary] + [data-background=secondary][class$=__columns], [data-background=secondary][class$=__columns] + [data-background=secondary][class$=__columns], [data-background=secondary][class*=columns--] + .columns[data-background=secondary], [data-background=secondary][class*=columns--] + [data-background=secondary][class$=__columns], .columns[data-background=secondary] + [data-background=secondary][class*=columns--], [data-background=secondary][class$=__columns] + [data-background=secondary][class*=columns--], [data-background=secondary][class*=columns--] + [data-background=secondary][class*=columns--] {
@@ -2344,6 +2467,12 @@
   [data-background=accent][class*=columns--]:has(> [data-background=white]) [class*=__column] {
     padding: var(--spacing-md);
   }
+  .columns[data-background=accent]:has(> [data-background=black]) .columns__column, .columns[data-background=accent]:has(> [data-background=black]) [class$=__columns__column], [data-background=accent][class$=__columns]:has(> [data-background=black]) .columns__column, [data-background=accent][class$=__columns]:has(> [data-background=black]) [class$=__columns__column], [data-background=accent][class*=columns--]:has(> [data-background=black]) .columns__column, [data-background=accent][class*=columns--]:has(> [data-background=black]) [class$=__columns__column],
+  .columns[data-background=accent]:has(> [data-background=black]) [class*=__column],
+  [data-background=accent][class$=__columns]:has(> [data-background=black]) [class*=__column],
+  [data-background=accent][class*=columns--]:has(> [data-background=black]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
   .columns[data-background=accent] + .columns[data-background=accent], [data-background=accent][class$=__columns] + .columns[data-background=accent], .columns[data-background=accent] + [data-background=accent][class$=__columns], [data-background=accent][class$=__columns] + [data-background=accent][class$=__columns], [data-background=accent][class*=columns--] + .columns[data-background=accent], [data-background=accent][class*=columns--] + [data-background=accent][class$=__columns], .columns[data-background=accent] + [data-background=accent][class*=columns--], [data-background=accent][class$=__columns] + [data-background=accent][class*=columns--], [data-background=accent][class*=columns--] + [data-background=accent][class*=columns--] {
     margin-block-start: calc(var(--spacing-md) * -2);
   }
@@ -2399,6 +2528,12 @@
   .columns[data-background=info]:has(> [data-background=white]) [class*=__column],
   [data-background=info][class$=__columns]:has(> [data-background=white]) [class*=__column],
   [data-background=info][class*=columns--]:has(> [data-background=white]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=info]:has(> [data-background=black]) .columns__column, .columns[data-background=info]:has(> [data-background=black]) [class$=__columns__column], [data-background=info][class$=__columns]:has(> [data-background=black]) .columns__column, [data-background=info][class$=__columns]:has(> [data-background=black]) [class$=__columns__column], [data-background=info][class*=columns--]:has(> [data-background=black]) .columns__column, [data-background=info][class*=columns--]:has(> [data-background=black]) [class$=__columns__column],
+  .columns[data-background=info]:has(> [data-background=black]) [class*=__column],
+  [data-background=info][class$=__columns]:has(> [data-background=black]) [class*=__column],
+  [data-background=info][class*=columns--]:has(> [data-background=black]) [class*=__column] {
     padding: var(--spacing-md);
   }
   .columns[data-background=info] + .columns[data-background=info], [data-background=info][class$=__columns] + .columns[data-background=info], .columns[data-background=info] + [data-background=info][class$=__columns], [data-background=info][class$=__columns] + [data-background=info][class$=__columns], [data-background=info][class*=columns--] + .columns[data-background=info], [data-background=info][class*=columns--] + [data-background=info][class$=__columns], .columns[data-background=info] + [data-background=info][class*=columns--], [data-background=info][class$=__columns] + [data-background=info][class*=columns--], [data-background=info][class*=columns--] + [data-background=info][class*=columns--] {
@@ -2458,6 +2593,12 @@
   [data-background=warning][class*=columns--]:has(> [data-background=white]) [class*=__column] {
     padding: var(--spacing-md);
   }
+  .columns[data-background=warning]:has(> [data-background=black]) .columns__column, .columns[data-background=warning]:has(> [data-background=black]) [class$=__columns__column], [data-background=warning][class$=__columns]:has(> [data-background=black]) .columns__column, [data-background=warning][class$=__columns]:has(> [data-background=black]) [class$=__columns__column], [data-background=warning][class*=columns--]:has(> [data-background=black]) .columns__column, [data-background=warning][class*=columns--]:has(> [data-background=black]) [class$=__columns__column],
+  .columns[data-background=warning]:has(> [data-background=black]) [class*=__column],
+  [data-background=warning][class$=__columns]:has(> [data-background=black]) [class*=__column],
+  [data-background=warning][class*=columns--]:has(> [data-background=black]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
   .columns[data-background=warning] + .columns[data-background=warning], [data-background=warning][class$=__columns] + .columns[data-background=warning], .columns[data-background=warning] + [data-background=warning][class$=__columns], [data-background=warning][class$=__columns] + [data-background=warning][class$=__columns], [data-background=warning][class*=columns--] + .columns[data-background=warning], [data-background=warning][class*=columns--] + [data-background=warning][class$=__columns], .columns[data-background=warning] + [data-background=warning][class*=columns--], [data-background=warning][class$=__columns] + [data-background=warning][class*=columns--], [data-background=warning][class*=columns--] + [data-background=warning][class*=columns--] {
     margin-block-start: calc(var(--spacing-md) * -2);
   }
@@ -2513,6 +2654,12 @@
   .columns[data-background=success]:has(> [data-background=white]) [class*=__column],
   [data-background=success][class$=__columns]:has(> [data-background=white]) [class*=__column],
   [data-background=success][class*=columns--]:has(> [data-background=white]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=success]:has(> [data-background=black]) .columns__column, .columns[data-background=success]:has(> [data-background=black]) [class$=__columns__column], [data-background=success][class$=__columns]:has(> [data-background=black]) .columns__column, [data-background=success][class$=__columns]:has(> [data-background=black]) [class$=__columns__column], [data-background=success][class*=columns--]:has(> [data-background=black]) .columns__column, [data-background=success][class*=columns--]:has(> [data-background=black]) [class$=__columns__column],
+  .columns[data-background=success]:has(> [data-background=black]) [class*=__column],
+  [data-background=success][class$=__columns]:has(> [data-background=black]) [class*=__column],
+  [data-background=success][class*=columns--]:has(> [data-background=black]) [class*=__column] {
     padding: var(--spacing-md);
   }
   .columns[data-background=success] + .columns[data-background=success], [data-background=success][class$=__columns] + .columns[data-background=success], .columns[data-background=success] + [data-background=success][class$=__columns], [data-background=success][class$=__columns] + [data-background=success][class$=__columns], [data-background=success][class*=columns--] + .columns[data-background=success], [data-background=success][class*=columns--] + [data-background=success][class$=__columns], .columns[data-background=success] + [data-background=success][class*=columns--], [data-background=success][class$=__columns] + [data-background=success][class*=columns--], [data-background=success][class*=columns--] + [data-background=success][class*=columns--] {
@@ -2572,6 +2719,12 @@
   [data-background=error][class*=columns--]:has(> [data-background=white]) [class*=__column] {
     padding: var(--spacing-md);
   }
+  .columns[data-background=error]:has(> [data-background=black]) .columns__column, .columns[data-background=error]:has(> [data-background=black]) [class$=__columns__column], [data-background=error][class$=__columns]:has(> [data-background=black]) .columns__column, [data-background=error][class$=__columns]:has(> [data-background=black]) [class$=__columns__column], [data-background=error][class*=columns--]:has(> [data-background=black]) .columns__column, [data-background=error][class*=columns--]:has(> [data-background=black]) [class$=__columns__column],
+  .columns[data-background=error]:has(> [data-background=black]) [class*=__column],
+  [data-background=error][class$=__columns]:has(> [data-background=black]) [class*=__column],
+  [data-background=error][class*=columns--]:has(> [data-background=black]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
   .columns[data-background=error] + .columns[data-background=error], [data-background=error][class$=__columns] + .columns[data-background=error], .columns[data-background=error] + [data-background=error][class$=__columns], [data-background=error][class$=__columns] + [data-background=error][class$=__columns], [data-background=error][class*=columns--] + .columns[data-background=error], [data-background=error][class*=columns--] + [data-background=error][class$=__columns], .columns[data-background=error] + [data-background=error][class*=columns--], [data-background=error][class$=__columns] + [data-background=error][class*=columns--], [data-background=error][class*=columns--] + [data-background=error][class*=columns--] {
     margin-block-start: calc(var(--spacing-md) * -2);
   }
@@ -2627,6 +2780,12 @@
   .columns[data-background=light]:has(> [data-background=white]) [class*=__column],
   [data-background=light][class$=__columns]:has(> [data-background=white]) [class*=__column],
   [data-background=light][class*=columns--]:has(> [data-background=white]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=light]:has(> [data-background=black]) .columns__column, .columns[data-background=light]:has(> [data-background=black]) [class$=__columns__column], [data-background=light][class$=__columns]:has(> [data-background=black]) .columns__column, [data-background=light][class$=__columns]:has(> [data-background=black]) [class$=__columns__column], [data-background=light][class*=columns--]:has(> [data-background=black]) .columns__column, [data-background=light][class*=columns--]:has(> [data-background=black]) [class$=__columns__column],
+  .columns[data-background=light]:has(> [data-background=black]) [class*=__column],
+  [data-background=light][class$=__columns]:has(> [data-background=black]) [class*=__column],
+  [data-background=light][class*=columns--]:has(> [data-background=black]) [class*=__column] {
     padding: var(--spacing-md);
   }
   .columns[data-background=light] + .columns[data-background=light], [data-background=light][class$=__columns] + .columns[data-background=light], .columns[data-background=light] + [data-background=light][class$=__columns], [data-background=light][class$=__columns] + [data-background=light][class$=__columns], [data-background=light][class*=columns--] + .columns[data-background=light], [data-background=light][class*=columns--] + [data-background=light][class$=__columns], .columns[data-background=light] + [data-background=light][class*=columns--], [data-background=light][class$=__columns] + [data-background=light][class*=columns--], [data-background=light][class*=columns--] + [data-background=light][class*=columns--] {
@@ -2686,6 +2845,12 @@
   [data-background=dark][class*=columns--]:has(> [data-background=white]) [class*=__column] {
     padding: var(--spacing-md);
   }
+  .columns[data-background=dark]:has(> [data-background=black]) .columns__column, .columns[data-background=dark]:has(> [data-background=black]) [class$=__columns__column], [data-background=dark][class$=__columns]:has(> [data-background=black]) .columns__column, [data-background=dark][class$=__columns]:has(> [data-background=black]) [class$=__columns__column], [data-background=dark][class*=columns--]:has(> [data-background=black]) .columns__column, [data-background=dark][class*=columns--]:has(> [data-background=black]) [class$=__columns__column],
+  .columns[data-background=dark]:has(> [data-background=black]) [class*=__column],
+  [data-background=dark][class$=__columns]:has(> [data-background=black]) [class*=__column],
+  [data-background=dark][class*=columns--]:has(> [data-background=black]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
   .columns[data-background=dark] + .columns[data-background=dark], [data-background=dark][class$=__columns] + .columns[data-background=dark], .columns[data-background=dark] + [data-background=dark][class$=__columns], [data-background=dark][class$=__columns] + [data-background=dark][class$=__columns], [data-background=dark][class*=columns--] + .columns[data-background=dark], [data-background=dark][class*=columns--] + [data-background=dark][class$=__columns], .columns[data-background=dark] + [data-background=dark][class*=columns--], [data-background=dark][class$=__columns] + [data-background=dark][class*=columns--], [data-background=dark][class*=columns--] + [data-background=dark][class*=columns--] {
     margin-block-start: calc(var(--spacing-md) * -2);
   }
@@ -2743,7 +2908,76 @@
   [data-background=white][class*=columns--]:has(> [data-background=dark]) [class*=__column] {
     padding: var(--spacing-md);
   }
+  .columns[data-background=white]:has(> [data-background=black]) .columns__column, .columns[data-background=white]:has(> [data-background=black]) [class$=__columns__column], [data-background=white][class$=__columns]:has(> [data-background=black]) .columns__column, [data-background=white][class$=__columns]:has(> [data-background=black]) [class$=__columns__column], [data-background=white][class*=columns--]:has(> [data-background=black]) .columns__column, [data-background=white][class*=columns--]:has(> [data-background=black]) [class$=__columns__column],
+  .columns[data-background=white]:has(> [data-background=black]) [class*=__column],
+  [data-background=white][class$=__columns]:has(> [data-background=black]) [class*=__column],
+  [data-background=white][class*=columns--]:has(> [data-background=black]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
   .columns[data-background=white] + .columns[data-background=white], [data-background=white][class$=__columns] + .columns[data-background=white], .columns[data-background=white] + [data-background=white][class$=__columns], [data-background=white][class$=__columns] + [data-background=white][class$=__columns], [data-background=white][class*=columns--] + .columns[data-background=white], [data-background=white][class*=columns--] + [data-background=white][class$=__columns], .columns[data-background=white] + [data-background=white][class*=columns--], [data-background=white][class$=__columns] + [data-background=white][class*=columns--], [data-background=white][class*=columns--] + [data-background=white][class*=columns--] {
+    margin-block-start: calc(var(--spacing-md) * -2);
+  }
+  .columns[data-background=black]:has(> [data-background=primary]) .columns__column, .columns[data-background=black]:has(> [data-background=primary]) [class$=__columns__column], [data-background=black][class$=__columns]:has(> [data-background=primary]) .columns__column, [data-background=black][class$=__columns]:has(> [data-background=primary]) [class$=__columns__column], [data-background=black][class*=columns--]:has(> [data-background=primary]) .columns__column, [data-background=black][class*=columns--]:has(> [data-background=primary]) [class$=__columns__column],
+  .columns[data-background=black]:has(> [data-background=primary]) [class*=__column],
+  [data-background=black][class$=__columns]:has(> [data-background=primary]) [class*=__column],
+  [data-background=black][class*=columns--]:has(> [data-background=primary]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=black]:has(> [data-background=secondary]) .columns__column, .columns[data-background=black]:has(> [data-background=secondary]) [class$=__columns__column], [data-background=black][class$=__columns]:has(> [data-background=secondary]) .columns__column, [data-background=black][class$=__columns]:has(> [data-background=secondary]) [class$=__columns__column], [data-background=black][class*=columns--]:has(> [data-background=secondary]) .columns__column, [data-background=black][class*=columns--]:has(> [data-background=secondary]) [class$=__columns__column],
+  .columns[data-background=black]:has(> [data-background=secondary]) [class*=__column],
+  [data-background=black][class$=__columns]:has(> [data-background=secondary]) [class*=__column],
+  [data-background=black][class*=columns--]:has(> [data-background=secondary]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=black]:has(> [data-background=accent]) .columns__column, .columns[data-background=black]:has(> [data-background=accent]) [class$=__columns__column], [data-background=black][class$=__columns]:has(> [data-background=accent]) .columns__column, [data-background=black][class$=__columns]:has(> [data-background=accent]) [class$=__columns__column], [data-background=black][class*=columns--]:has(> [data-background=accent]) .columns__column, [data-background=black][class*=columns--]:has(> [data-background=accent]) [class$=__columns__column],
+  .columns[data-background=black]:has(> [data-background=accent]) [class*=__column],
+  [data-background=black][class$=__columns]:has(> [data-background=accent]) [class*=__column],
+  [data-background=black][class*=columns--]:has(> [data-background=accent]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=black]:has(> [data-background=info]) .columns__column, .columns[data-background=black]:has(> [data-background=info]) [class$=__columns__column], [data-background=black][class$=__columns]:has(> [data-background=info]) .columns__column, [data-background=black][class$=__columns]:has(> [data-background=info]) [class$=__columns__column], [data-background=black][class*=columns--]:has(> [data-background=info]) .columns__column, [data-background=black][class*=columns--]:has(> [data-background=info]) [class$=__columns__column],
+  .columns[data-background=black]:has(> [data-background=info]) [class*=__column],
+  [data-background=black][class$=__columns]:has(> [data-background=info]) [class*=__column],
+  [data-background=black][class*=columns--]:has(> [data-background=info]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=black]:has(> [data-background=warning]) .columns__column, .columns[data-background=black]:has(> [data-background=warning]) [class$=__columns__column], [data-background=black][class$=__columns]:has(> [data-background=warning]) .columns__column, [data-background=black][class$=__columns]:has(> [data-background=warning]) [class$=__columns__column], [data-background=black][class*=columns--]:has(> [data-background=warning]) .columns__column, [data-background=black][class*=columns--]:has(> [data-background=warning]) [class$=__columns__column],
+  .columns[data-background=black]:has(> [data-background=warning]) [class*=__column],
+  [data-background=black][class$=__columns]:has(> [data-background=warning]) [class*=__column],
+  [data-background=black][class*=columns--]:has(> [data-background=warning]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=black]:has(> [data-background=success]) .columns__column, .columns[data-background=black]:has(> [data-background=success]) [class$=__columns__column], [data-background=black][class$=__columns]:has(> [data-background=success]) .columns__column, [data-background=black][class$=__columns]:has(> [data-background=success]) [class$=__columns__column], [data-background=black][class*=columns--]:has(> [data-background=success]) .columns__column, [data-background=black][class*=columns--]:has(> [data-background=success]) [class$=__columns__column],
+  .columns[data-background=black]:has(> [data-background=success]) [class*=__column],
+  [data-background=black][class$=__columns]:has(> [data-background=success]) [class*=__column],
+  [data-background=black][class*=columns--]:has(> [data-background=success]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=black]:has(> [data-background=error]) .columns__column, .columns[data-background=black]:has(> [data-background=error]) [class$=__columns__column], [data-background=black][class$=__columns]:has(> [data-background=error]) .columns__column, [data-background=black][class$=__columns]:has(> [data-background=error]) [class$=__columns__column], [data-background=black][class*=columns--]:has(> [data-background=error]) .columns__column, [data-background=black][class*=columns--]:has(> [data-background=error]) [class$=__columns__column],
+  .columns[data-background=black]:has(> [data-background=error]) [class*=__column],
+  [data-background=black][class$=__columns]:has(> [data-background=error]) [class*=__column],
+  [data-background=black][class*=columns--]:has(> [data-background=error]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=black]:has(> [data-background=light]) .columns__column, .columns[data-background=black]:has(> [data-background=light]) [class$=__columns__column], [data-background=black][class$=__columns]:has(> [data-background=light]) .columns__column, [data-background=black][class$=__columns]:has(> [data-background=light]) [class$=__columns__column], [data-background=black][class*=columns--]:has(> [data-background=light]) .columns__column, [data-background=black][class*=columns--]:has(> [data-background=light]) [class$=__columns__column],
+  .columns[data-background=black]:has(> [data-background=light]) [class*=__column],
+  [data-background=black][class$=__columns]:has(> [data-background=light]) [class*=__column],
+  [data-background=black][class*=columns--]:has(> [data-background=light]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=black]:has(> [data-background=dark]) .columns__column, .columns[data-background=black]:has(> [data-background=dark]) [class$=__columns__column], [data-background=black][class$=__columns]:has(> [data-background=dark]) .columns__column, [data-background=black][class$=__columns]:has(> [data-background=dark]) [class$=__columns__column], [data-background=black][class*=columns--]:has(> [data-background=dark]) .columns__column, [data-background=black][class*=columns--]:has(> [data-background=dark]) [class$=__columns__column],
+  .columns[data-background=black]:has(> [data-background=dark]) [class*=__column],
+  [data-background=black][class$=__columns]:has(> [data-background=dark]) [class*=__column],
+  [data-background=black][class*=columns--]:has(> [data-background=dark]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=black]:has(> [data-background=white]) .columns__column, .columns[data-background=black]:has(> [data-background=white]) [class$=__columns__column], [data-background=black][class$=__columns]:has(> [data-background=white]) .columns__column, [data-background=black][class$=__columns]:has(> [data-background=white]) [class$=__columns__column], [data-background=black][class*=columns--]:has(> [data-background=white]) .columns__column, [data-background=black][class*=columns--]:has(> [data-background=white]) [class$=__columns__column],
+  .columns[data-background=black]:has(> [data-background=white]) [class*=__column],
+  [data-background=black][class$=__columns]:has(> [data-background=white]) [class*=__column],
+  [data-background=black][class*=columns--]:has(> [data-background=white]) [class*=__column] {
+    padding: var(--spacing-md);
+  }
+  .columns[data-background=black] + .columns[data-background=black], [data-background=black][class$=__columns] + .columns[data-background=black], .columns[data-background=black] + [data-background=black][class$=__columns], [data-background=black][class$=__columns] + [data-background=black][class$=__columns], [data-background=black][class*=columns--] + .columns[data-background=black], [data-background=black][class*=columns--] + [data-background=black][class$=__columns], .columns[data-background=black] + [data-background=black][class*=columns--], [data-background=black][class$=__columns] + [data-background=black][class*=columns--], [data-background=black][class*=columns--] + [data-background=black][class*=columns--] {
     margin-block-start: calc(var(--spacing-md) * -2);
   }
   .columns:not([data-background]):has(> [data-background]) .columns__column, .columns:not([data-background]):has(> [data-background]) [class$=__columns__column], [class$=__columns]:not([data-background]):has(> [data-background]) .columns__column, [class$=__columns]:not([data-background]):has(> [data-background]) [class$=__columns__column], [class*=columns--]:not([data-background]):has(> [data-background]) .columns__column, [class*=columns--]:not([data-background]):has(> [data-background]) [class$=__columns__column],
@@ -3554,6 +3788,13 @@
   }
   .pullquote[data-color-theme=white]::before, .pullquote[data-color-theme=white]::after {
     color: color-mix(in srgb, var(--color-white) 25%, white);
+  }
+  .pullquote[data-color-theme=black] {
+    color: var(--color-black);
+    background: color-mix(in srgb, var(--color-black) 5%, white);
+  }
+  .pullquote[data-color-theme=black]::before, .pullquote[data-color-theme=black]::after {
+    color: color-mix(in srgb, var(--color-black) 25%, white);
   }
   .pullquote p {
     font-weight: var(--font-weight-bold);

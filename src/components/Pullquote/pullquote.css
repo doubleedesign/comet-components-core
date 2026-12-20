@@ -93,6 +93,13 @@
 .pullquote[data-color-theme=white]::before, .pullquote[data-color-theme=white]::after {
   color: color-mix(in srgb, var(--color-white) 25%, white);
 }
+.pullquote[data-color-theme=black] {
+  color: var(--color-black);
+  background: color-mix(in srgb, var(--color-black) 5%, white);
+}
+.pullquote[data-color-theme=black]::before, .pullquote[data-color-theme=black]::after {
+  color: color-mix(in srgb, var(--color-black) 25%, white);
+}
 .pullquote p {
   font-weight: var(--font-weight-bold);
   font-size: 1.125rem;
