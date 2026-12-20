@@ -41,7 +41,7 @@ class Config {
 
     public static function init(): void {
         if (!defined('COMET_VERSION')) {
-            define('COMET_VERSION', '0.8.0');
+            define('COMET_VERSION', '0.9.1');
         }
 
         if (self::$instance === null) {

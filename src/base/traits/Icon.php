@@ -1,6 +1,9 @@
 <?php
 namespace Doubleedesign\Comet\Core;
 
+/**
+ * Trait for assigning a single icon to a component that supports one.
+ */
 trait Icon {
     /**
      * @var ?string $iconPrefix
