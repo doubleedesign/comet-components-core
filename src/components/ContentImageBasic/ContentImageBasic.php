@@ -85,7 +85,7 @@ class ContentImageBasic extends ContentImageComponent {
     public function get_outer_wrapper_html_attributes(): array {
         $attributes = parent::get_outer_wrapper_html_attributes();
 
-        if (isset($this->orientation) && isset($this->caption)) {
+        if (isset($this->orientation) && !$this->orientation->isDefault() && isset($this->caption)) {
             $attributes['data-orientation'] = $this->orientation->value;
         }
 
