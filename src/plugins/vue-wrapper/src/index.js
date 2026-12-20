@@ -46,13 +46,17 @@ export const getVueSfcLoaderOptions = ({targetDocument} = {targetDocument: docum
 
 		const dom = new DOMParser().parseFromString(await res.text(), "text/html");
 		const css = Array.from(dom.head.children).find((element) => element.tagName === "STYLE");
-		if (css?.textContent) {
-			const style = targetDocument.createElement("style");
-			style.setAttribute("data-vue-component", fileUrl.split("/").pop());
-			style.type = "text/css";
-			style.textContent = css.textContent;
-			targetDocument.body.appendChild(style);
+		if(!css?.textContent) return;
+
+		const style = targetDocument.createElement("style");
+		const componentName = fileUrl.split("/").pop();
+		style.setAttribute("data-vue-component", componentName);
+		style.type = "text/css";
+		style.textContent = css.textContent;
+		if(css?.getAttribute('lang') === 'scss') {
+			console.error(`${componentName}: SCSS styles are not supported in Vue SFC Loader. Please use vanilla CSS in Vue components.`);
 		}
+		targetDocument.body.appendChild(style);
 	},
 	async handleModule(type, getContentData, path, options) {
 		if (type === ".vue") {
