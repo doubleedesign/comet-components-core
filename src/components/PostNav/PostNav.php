@@ -5,14 +5,13 @@ namespace Doubleedesign\Comet\Core;
 #[DefaultTag(Tag::NAV)]
 class PostNav extends UIComponent {
     use ColorTheme;
+    use LinearNavigation;
 
     /**
      * @var array{href:string, content:string} $links
      * @description Links to include. Intended to be 1 or 2 only (previous and next).
      */
     protected array $links = [];
-    protected string $prevIconClass = 'fa-arrow-left';
-    protected string $nextIconClass = 'fa-arrow-right';
 
     /**
      * @var string $entityName
@@ -22,8 +21,7 @@ class PostNav extends UIComponent {
 
     public function __construct(array $attributes) {
         $this->entityName = $attributes['entityName'] ?? $this->entityName;
-        $this->prevIconClass = $attributes['prevIconClass'] ?? $this->prevIconClass;
-        $this->nextIconClass = $attributes['nextIconClass'] ?? $this->nextIconClass;
+        $this->set_linear_nav_icon_classes($attributes);
         $this->set_color_theme($attributes);
 
         $innerComponents = [];

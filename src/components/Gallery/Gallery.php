@@ -12,6 +12,7 @@ namespace Doubleedesign\Comet\Core;
 #[DefaultTag(Tag::SECTION)]
 class Gallery extends LayoutComponent {
     use BackgroundColor;
+    use LinearNavigation;
     use NestedState;
 
     /**
@@ -52,6 +53,19 @@ class Gallery extends LayoutComponent {
     protected bool $lightbox = false;
 
     /**
+     * @var ?string $iconPrefix
+     * @description Icon prefix class name for lightbox navigation buttons
+     * @default-value fa-solid
+     */
+    protected ?string $iconPrefix;
+
+    /**
+     * @var string $closeIconClass
+     * @description The CSS class for the close button icon in the lightbox, if enabled
+     */
+    protected string $closeIconClass = 'fa-times';
+
+    /**
      * @var array<ContentImageBasic> $innerComponents
      * @description The image components to display in the gallery
      */
@@ -61,11 +75,13 @@ class Gallery extends LayoutComponent {
         $this->imageCrop = $attributes['imageCrop'] ?? $this->imageCrop;
         $this->maxPerRow = $attributes['maxPerRow'] ?? $attributes['columns'] ?? $this->maxPerRow;
         $this->caption = (isset($attributes['caption']) && !empty(trim($attributes['caption']))) ? trim($attributes['caption']) : null;
-        $this->lightbox = $attributes['lightbox'] ?? $this->lightbox;
+        $this->lightbox = filter_var($attributes['lightbox'], FILTER_VALIDATE_BOOL) ?? $this->lightbox;
         $this->aspectRatio = isset($attributes['aspectRatio']) ? AspectRatio::fromString($attributes['aspectRatio']) : null;
         $this->captionAsHeading = $attributes['captionAsHeading'] ?? $this->captionAsHeading;
         $this->set_is_nested($attributes['isNested'] ?? false);
         $this->set_background_color($attributes);
+        $this->set_linear_nav_icon_classes($attributes);
+        $this->iconPrefix = $attributes['iconPrefix'] ?? Config::getInstance()->get('icon_prefix');
 
         $updatedInnerComponents = array_map(function(ContentImageBasic $component) use ($attributes) {
             $component->set_behaviour($this->imageCrop ? 'cover' : 'contain');
