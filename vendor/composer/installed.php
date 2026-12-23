@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'doubleedesign/comet-components-core',
-        'pretty_version' => '0.8.0',
-        'version' => '0.8.0.0',
+        'pretty_version' => '0.9.1',
+        'version' => '0.9.1.0',
         'reference' => null,
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
@@ -29,8 +29,8 @@
             'dev_requirement' => false,
         ),
         'doubleedesign/comet-components-core' => array(
-            'pretty_version' => '0.8.0',
-            'version' => '0.8.0.0',
+            'pretty_version' => '0.9.1',
+            'version' => '0.9.1.0',
             'reference' => null,
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
@@ -43,15 +43,6 @@
             'reference' => 'b287d2a16aceffbf6e0295559b39662612b77fcf',
             'type' => 'library',
             'install_path' => __DIR__ . '/../ezyang/htmlpurifier',
-            'aliases' => array(),
-            'dev_requirement' => false,
-        ),
-        'feimosi/baguettebox.js' => array(
-            'pretty_version' => 'v1.12.1',
-            'version' => '1.12.1.0',
-            'reference' => '98488128ee10a26af391b263c4431448fba35935',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../feimosi/baguettebox.js',
             'aliases' => array(),
             'dev_requirement' => false,
         ),

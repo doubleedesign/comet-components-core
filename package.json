@@ -11,7 +11,7 @@
 		"eslint": "eslint --ext .js,.ts,.vue src --fix"
 	},
 	"devDependencies": {
-		"@rollup/plugin-node-resolve": "^16.0.0",
+		"@rollup/plugin-node-resolve": "^16.1.0",
 		"@stylistic/eslint-plugin-js": "^4.4.1",
 		"@testing-library/jest-dom": "^6.5.0",
 		"@testing-library/user-event": "^14.5.2",
@@ -29,9 +29,9 @@
 		"jest-axe": "^8.0.0",
 		"jest-environment-jsdom": "^29.7.0",
 		"lodash": "^4.18.1",
-		"rollup": "^4.59.0",
+		"rollup": "^5.2.1",
 		"ts-jest": "^29.1.2",
-		"vue": "^3.5.47",
+		"vue": "^3.5.48",
 		"vue-eslint-parser": "*"
 	}
 }

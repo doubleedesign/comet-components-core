@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "012c2e3087b13a796307bd589e586844",
+    "content-hash": "102a37f462d3b07549bf61bd99d8a53b",
     "packages": [
         {
             "name": "carbonphp/carbon-doctrine-types",
@@ -225,48 +225,6 @@
                 "source": "https://github.com/ezyang/htmlpurifier/tree/v4.19.0"
             },
             "time": "2025-10-17T16:34:55+00:00"
-        },
-        {
-            "name": "feimosi/baguettebox.js",
-            "version": "v1.12.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/doubleedesign/baguetteBox.js.git",
-                "reference": "98488128ee10a26af391b263c4431448fba35935"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/doubleedesign/baguetteBox.js/zipball/98488128ee10a26af391b263c4431448fba35935",
-                "reference": "98488128ee10a26af391b263c4431448fba35935",
-                "shasum": ""
-            },
-            "type": "library",
-            "autoload": {
-                "classmap": [
-                    "dist/"
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "feimosi",
-                    "homepage": "https://github.com/feimosi"
-                }
-            ],
-            "description": "Simple and easy to use lightbox script",
-            "homepage": "https://github.com/feimosi/baguetteBox.js",
-            "keywords": [
-                "gallery",
-                "image",
-                "javascript",
-                "lightbox"
-            ],
-            "support": {
-                "source": "https://github.com/doubleedesign/baguetteBox.js/tree/v1.12.1"
-            },
-            "time": "2025-03-08T05:27:52+00:00"
         },
         {
             "name": "illuminate/bus",

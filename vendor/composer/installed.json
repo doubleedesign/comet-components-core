@@ -230,51 +230,6 @@
             "install-path": "../ezyang/htmlpurifier"
         },
         {
-            "name": "feimosi/baguettebox.js",
-            "version": "v1.12.1",
-            "version_normalized": "1.12.1.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/doubleedesign/baguetteBox.js.git",
-                "reference": "98488128ee10a26af391b263c4431448fba35935"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/doubleedesign/baguetteBox.js/zipball/98488128ee10a26af391b263c4431448fba35935",
-                "reference": "98488128ee10a26af391b263c4431448fba35935",
-                "shasum": ""
-            },
-            "time": "2025-03-08T05:27:52+00:00",
-            "type": "library",
-            "installation-source": "dist",
-            "autoload": {
-                "classmap": [
-                    "dist/"
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "feimosi",
-                    "homepage": "https://github.com/feimosi"
-                }
-            ],
-            "description": "Simple and easy to use lightbox script",
-            "homepage": "https://github.com/feimosi/baguetteBox.js",
-            "keywords": [
-                "gallery",
-                "image",
-                "javascript",
-                "lightbox"
-            ],
-            "support": {
-                "source": "https://github.com/doubleedesign/baguetteBox.js/tree/v1.12.1"
-            },
-            "install-path": "../feimosi/baguettebox.js"
-        },
-        {
             "name": "illuminate/bus",
             "version": "v10.49.0",
             "version_normalized": "10.49.0.0",
