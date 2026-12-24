@@ -3,7 +3,6 @@ import '../src/plugins/tippy/tippy.min.js';
 import VueLoader from '../src/plugins/vue-wrapper/src/vue-loader.js';
 import { loadModule } from '../src/plugins/vue-wrapper/src/vue3-sfc-loader.esm.js';
 import { BASE_PATH, getVueSfcLoaderOptions } from '../src/plugins/vue-wrapper/src/index.js';
-import '../vendor/feimosi/baguettebox.js/src/baguetteBox.js';
 
 tippy('[class$="icon-links__item"][data-tippy-content]', { appendTo: 'parent' });
 
@@ -11,7 +10,7 @@ tippy('.label-with-tooltip [data-tippy-content]', {
 	appendTo: 'parent'
 });
 
-const Vue$3 = await VueLoader;
+const Vue$4 = await VueLoader;
 
 // Run on initial page load (works on the front-end)
 init$2();
@@ -40,9 +39,9 @@ function init$2(targetDocument = document) {
 		// Add a unique attribute to use as the mount point
 		// (can't use ID because that could be set by consumers)
 		tabs.forEach((instance, index) => {
-			Vue$3.createApp({
+			Vue$4.createApp({
 				components: {
-					Tabs: Vue$3.defineAsyncComponent(() => {
+					Tabs: Vue$4.defineAsyncComponent(() => {
 						return loadModule(`${BASE_PATH}/src/plugins/shared-vue-components/tabs.vue`, getVueSfcLoaderOptions({ targetDocument }));
 					}),
 				}
@@ -51,7 +50,7 @@ function init$2(targetDocument = document) {
 	}
 }
 
-const Vue$2 = await VueLoader;
+const Vue$3 = await VueLoader;
 
 // Run on initial page load (works on the front-end)
 init$1();
@@ -78,9 +77,9 @@ function init$1(targetDocument = document) {
 	const accordions = targetDocument.querySelectorAll('[data-vue-component="accordion"]');
 	if (accordions.length > 0) {
 		accordions.forEach((instance, index) => {
-			Vue$2.createApp({
+			Vue$3.createApp({
 				components: {
-					Accordion: Vue$2.defineAsyncComponent(() => {
+					Accordion: Vue$3.defineAsyncComponent(() => {
 						return loadModule(`${BASE_PATH}/src/plugins/shared-vue-components/accordion.vue`, getVueSfcLoaderOptions({ targetDocument }));
 					}),
 				}
@@ -89,11 +88,15 @@ function init$1(targetDocument = document) {
 	}
 }
 
-window.addEventListener('load', function () {
-	if (!document.querySelector('[data-lightbox="true"]')) return;
+const Vue$2 = await VueLoader;
 
-	window.baguetteBox.run('[data-lightbox="true"]');
-});
+Vue$2.createApp({
+	components: {
+		GalleryLightbox: Vue$2.defineAsyncComponent(() => {
+			return loadModule(`${BASE_PATH}/src/components/Gallery/gallery.vue`, getVueSfcLoaderOptions());
+		}),
+	}
+}).mount('[data-vue-component="gallery-lightbox"]');
 
 const Vue$1 = await VueLoader;
 
