@@ -7,8 +7,6 @@ trait ColorPair {
     use ColorTheme;
 
     public function set_color_pair(array $attributes, float $contrastThreshold = 3): void {
-        $colorUtils = new ColorUtils();
-
         $this->set_background_color($attributes);
         $this->set_color_theme($attributes);
 
@@ -31,7 +29,7 @@ trait ColorPair {
             return;
         }
 
-        $valid = $colorUtils->validate_pair($this->colorTheme, $backgroundToCheck, $contrastThreshold);
+        $valid = ColorUtils::validate_pair($this->colorTheme, $backgroundToCheck, $contrastThreshold);
         if (!$valid) {
             $background = $backgroundToCheck;
             $foreground = $this->colorTheme->value;
@@ -49,7 +47,7 @@ trait ColorPair {
         else if ($this->colorTheme === ThemeColor::WHITE || $this->colorTheme === ThemeColor::BLACK) {
             // If the colour theme is black or white, check if that would be the contrast colour of the background (out of those two options)
             // and if so, unset the colorTheme because we don't need it in the HTML - the CSS for elements with the background colour should take care of it
-            $calcForeground = $colorUtils->get_best_foreground_color($backgroundToCheck);
+            $calcForeground = ColorUtils::get_best_foreground_color($backgroundToCheck);
             if ($calcForeground->value === $this->colorTheme->value) {
                 $this->colorTheme = null;
             }
