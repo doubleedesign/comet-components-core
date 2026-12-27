@@ -259,7 +259,7 @@
   [data-background$=primary] + [data-background^=primary] {
     padding-block-start: 0;
   }
-  @container body style(--global-background: $colorName) {
+  @container body style(--global-background: primary) {
     main > *:not([data-background]) + [data-background=primary], main > *:not([data-background]) + [data-background^=primary] {
       padding-block-start: 0;
     }
@@ -279,7 +279,7 @@
   [data-background$=secondary] + [data-background^=secondary] {
     padding-block-start: 0;
   }
-  @container body style(--global-background: $colorName) {
+  @container body style(--global-background: secondary) {
     main > *:not([data-background]) + [data-background=secondary], main > *:not([data-background]) + [data-background^=secondary] {
       padding-block-start: 0;
     }
@@ -299,7 +299,7 @@
   [data-background$=accent] + [data-background^=accent] {
     padding-block-start: 0;
   }
-  @container body style(--global-background: $colorName) {
+  @container body style(--global-background: accent) {
     main > *:not([data-background]) + [data-background=accent], main > *:not([data-background]) + [data-background^=accent] {
       padding-block-start: 0;
     }
@@ -319,7 +319,7 @@
   [data-background$=info] + [data-background^=info] {
     padding-block-start: 0;
   }
-  @container body style(--global-background: $colorName) {
+  @container body style(--global-background: info) {
     main > *:not([data-background]) + [data-background=info], main > *:not([data-background]) + [data-background^=info] {
       padding-block-start: 0;
     }
@@ -339,7 +339,7 @@
   [data-background$=warning] + [data-background^=warning] {
     padding-block-start: 0;
   }
-  @container body style(--global-background: $colorName) {
+  @container body style(--global-background: warning) {
     main > *:not([data-background]) + [data-background=warning], main > *:not([data-background]) + [data-background^=warning] {
       padding-block-start: 0;
     }
@@ -359,7 +359,7 @@
   [data-background$=success] + [data-background^=success] {
     padding-block-start: 0;
   }
-  @container body style(--global-background: $colorName) {
+  @container body style(--global-background: success) {
     main > *:not([data-background]) + [data-background=success], main > *:not([data-background]) + [data-background^=success] {
       padding-block-start: 0;
     }
@@ -379,7 +379,7 @@
   [data-background$=error] + [data-background^=error] {
     padding-block-start: 0;
   }
-  @container body style(--global-background: $colorName) {
+  @container body style(--global-background: error) {
     main > *:not([data-background]) + [data-background=error], main > *:not([data-background]) + [data-background^=error] {
       padding-block-start: 0;
     }
@@ -399,7 +399,7 @@
   [data-background$=light] + [data-background^=light] {
     padding-block-start: 0;
   }
-  @container body style(--global-background: $colorName) {
+  @container body style(--global-background: light) {
     main > *:not([data-background]) + [data-background=light], main > *:not([data-background]) + [data-background^=light] {
       padding-block-start: 0;
     }
@@ -419,7 +419,7 @@
   [data-background$=dark] + [data-background^=dark] {
     padding-block-start: 0;
   }
-  @container body style(--global-background: $colorName) {
+  @container body style(--global-background: dark) {
     main > *:not([data-background]) + [data-background=dark], main > *:not([data-background]) + [data-background^=dark] {
       padding-block-start: 0;
     }
@@ -439,7 +439,7 @@
   [data-background$=white] + [data-background^=white] {
     padding-block-start: 0;
   }
-  @container body style(--global-background: $colorName) {
+  @container body style(--global-background: white) {
     main > *:not([data-background]) + [data-background=white], main > *:not([data-background]) + [data-background^=white] {
       padding-block-start: 0;
     }
@@ -459,7 +459,7 @@
   [data-background$=black] + [data-background^=black] {
     padding-block-start: 0;
   }
-  @container body style(--global-background: $colorName) {
+  @container body style(--global-background: black) {
     main > *:not([data-background]) + [data-background=black], main > *:not([data-background]) + [data-background^=black] {
       padding-block-start: 0;
     }
