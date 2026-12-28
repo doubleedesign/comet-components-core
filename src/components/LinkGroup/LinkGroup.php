@@ -12,67 +12,69 @@ namespace Doubleedesign\Comet\Core;
 #[DefaultTag(Tag::SECTION)]
 class LinkGroup extends LayoutComponent {
 	use ColorPair;
-    use GroupLayoutType;
-    use NestedState;
+	use GroupLayoutType;
+	use NestedState;
 
-    /**
-     * @var string|null $heading Optional heading text for the link group section
-     */
-    protected ?string $heading;
+	/**
+	 * @var string|null $heading Optional heading text for the link group section
+	 */
+	protected ?string $heading;
 
-    /**
-     * @param  array  $attributes
-     * @param array<Link|array<string,string> $links - Either an array of Link objects or an array of associative arrays corresponding to Link fields
-     */
-    public function __construct(array $attributes, array $links) {
-        $this->set_color_pair($attributes);
-        $this->set_group_layout($attributes);
-        $this->set_is_nested($attributes['isNested'] ?? false);
-        $this->heading = $attributes['heading'] ?? null;
+	/**
+	 * @param  array  $attributes
+	 * @param array<Link|array<string,string> $links - Either an array of Link objects or an array of associative arrays corresponding to Link fields
+	 */
+	public function __construct(array $attributes, array $links) {
+		$this->set_color_pair($attributes);
+		$this->set_group_layout($attributes);
+		$this->set_is_nested($attributes['isNested'] ?? false);
+		$this->heading = $attributes['heading'] ?? null;
 
-        if (!isset($attributes['shortName'])) {
-            $attributes['shortName'] = 'links';
-        }
+		if (!isset($attributes['shortName'])) {
+			$attributes['shortName'] = 'links';
+		}
 
-        $groupAttrs = [
-            'shortName'                    => 'link-group',
-            'role'                         => 'group',
-            'data-group-layout'            => $this->layout !== GroupLayout::LIST ? $this->layout->value : null, // only include if not the default
-        ];
-        if ($this->layout === GroupLayout::GRID) {
-            $groupAttrs['data-max-per-row'] = $this->maxPerRow;
-        }
+		$groupAttrs = [
+			'shortName'                    => 'link-group',
+			'role'                         => 'group',
+			'data-group-layout'            => $this->layout !== GroupLayout::LIST ? $this->layout->value : null, // only include if not the default
+		];
+		if ($this->layout === GroupLayout::GRID) {
+			$groupAttrs['data-max-per-row'] = $this->maxPerRow;
+		}
 
-        $links = array_map(function($link) use ($attributes) {
-            if ($link instanceof Link) {
-                return $link;
-            }
+		$links = array_map(function($link) use ($attributes) {
+			if ($link instanceof Link) {
+				return $link;
+			}
 
-            return new Link([
-                'label'         => $link['label'] ?? $link['title'] ?? '',
-                'description'   => $link['description'] ?? null,
-                'url'           => $link['url'] ?? $link['href'] ?? '#',
-                'target'        => $link['target'] ?? null,
-            ]);
-        }, $links);
-        $innerContent = new Group($groupAttrs, $links);
+			return new Link([
+				'context'       => $groupAttrs['shortName'] ?? 'link-group',
+				'label'         => $link['label'] ?? $link['title'] ?? '',
+				'description'   => $link['description'] ?? null,
+				'url'           => $link['url'] ?? $link['href'] ?? '#',
+				'target'        => $link['target'] ?? null,
+				'icon' 		    => $link['icon'] ?? null,
+			]);
+		}, $links);
+		$innerContent = new Group($groupAttrs, $links);
 
-        $updatedInnerComponents = $this->heading ? [new Heading([], $this->heading), $innerContent] : [$innerContent];
+		$updatedInnerComponents = $this->heading ? [new Heading([], $this->heading), $innerContent] : [$innerContent];
 
-        parent::__construct($attributes, $updatedInnerComponents, 'components.LinkGroup.link-group');
-    }
+		parent::__construct($attributes, $updatedInnerComponents, 'components.LinkGroup.link-group');
+	}
 
-    protected function get_html_attributes(): array {
-        $attributes = parent::get_html_attributes();
+	protected function get_html_attributes(): array {
+		$attributes = parent::get_html_attributes();
 
-        if ($this->colorTheme) {
-            $attributes['data-color-theme'] = $this->colorTheme->value;
-        }
+		if ($this->colorTheme) {
+			$attributes['data-color-theme'] = $this->colorTheme->value;
+		}
 
-	    if ($this->get_background_color() !== null) {
-		    $attributes['data-background'] = $this->get_background_color()->value;
-	    }
+		if ($this->get_background_color() !== null) {
+			$attributes['data-background'] = $this->get_background_color()->value;
+		}
 
-	    return $attributes;
-    }
+		return $attributes;
+	}
 }
