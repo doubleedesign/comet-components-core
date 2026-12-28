@@ -33,7 +33,7 @@ trait ImageCropProperties {
     protected ?array $offset = ['x' => 0, 'y' => 0];
 
     protected function set_aspect_ratio_from_attrs(array $attributes, AspectRatio $default): void {
-        $this->aspectRatio = AspectRatio::tryFrom($attributes['aspectRatio'] ?? $attributes['aspect_ratio'] ?? '') ?? $default;
+        $this->aspectRatio = AspectRatio::fromString($attributes['aspectRatio'] ?? $attributes['aspect_ratio'] ?? '') ?? $default;
     }
 
     protected function set_original_image_orientation_from_attrs(array $attributes): void {
