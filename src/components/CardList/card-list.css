@@ -2,6 +2,9 @@
   display: flex;
   justify-content: inherit;
 }
+section:not([data-halign]) .card-list__header, section:not([data-halign]) [class$=__header]:has(+ [class$=__card-list]), section:not([data-halign]) [class$=__card-list__header] {
+  margin-block-end: var(--spacing-lg);
+}
 .card-list__header:has(:nth-child(2)), [class$=__header]:has(:nth-child(2)):has(+ [class$=__card-list]), [class$=__card-list__header]:has(:nth-child(2)) {
   justify-content: space-between;
   align-items: center;
