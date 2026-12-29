@@ -20,6 +20,7 @@
 }
 .gallery__images {
   margin: 0;
+  width: 100%;
 }
 .gallery__images__image {
   margin: 0;

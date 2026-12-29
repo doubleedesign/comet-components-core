@@ -6,7 +6,7 @@
   flex-direction: column;
   align-items: flex-start;
 }
-@container layout-section (min-width: 600px) {
+@container layout-section (min-width: 500px) {
   .call-to-action {
     text-align: revert;
   }
